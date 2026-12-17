@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>四个袋子</title>
+  <style>
+    :root {
+      --bg: #edf2ee;
+      --surface: #ffffff;
+      --ink: #1d2822;
+      --muted: #5f6f66;
+      --line: #d6e0d9;
+      --green: #2f6b5e;
+      --green-soft: #e3efeb;
+      --blue: #355c8a;
+      --blue-soft: #e6edf6;
+      --clay: #a45e3f;
+      --clay-soft: #f5e9e2;
+      --plum: #6f5a86;
+      --plum-soft: #eee9f5;
+      --shadow: 0 10px 30px rgba(29, 40, 34, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(47, 107, 94, 0.10), transparent 28rem),
+        radial-gradient(circle at 92% 18%, rgba(111, 90, 134, 0.08), transparent 24rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 3px solid rgba(47, 107, 94, 0.35);
+      outline-offset: 2px;
+    }
+
+    .shell { max-width: 1120px; margin: 0 auto; padding: 36px 20px 72px; }
+    .masthead { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    .wordmark { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.12em; font-size: 13px; color: var(--green); }
+    .wordmark svg { width: 22px; height: 22px; }
+    h1 { margin: 10px 0 8px; font-family: "Songti SC", "Noto Serif SC", "STSong", serif; font-size: clamp(34px, 5vw, 58px); letter-spacing: -0.04em; line-height: 1.1; font-weight: 700; }
+    .lede { margin: 0; max-width: 34em; color: var(--muted); font-size: 17px; }
+    .note { max-width: 260px; border-left: 3px solid var(--green); padding-left: 14px; color: var(--muted); font-size: 13px; align-self: flex-end; }
+
+    .question-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(22px, 4vw, 40px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+    .question-card::before {
+      content: "";
+      position: absolute;
+      width: 180px; height: 180px; border-radius: 50%;
+      right: -60px; top: -80px;
+      background: var(--green-soft);
+      pointer-events: none;
+    }
+    .question-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--muted); font-size: 13px; }
+    .progress-dots { display: inline-flex; gap: 6px; }
+    .progress-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); display: block; }
+    .progress-dots i.on { background: var(--green); }
+    .question-text { position: relative; margin: 0 0 10px; max-width: 24em; font-family: "Songti SC", "Noto Serif SC", "STSong", serif; font-size: clamp(26px, 3.5vw, 38px); line-height: 1.25; letter-spacing: -0.03em; }
+    .question-hint { position: relative; margin: 0 0 26px; max-width: 44em; color: var(--muted); font-size: 15px; }
+    .answer-row { position: relative; display: flex; flex-wrap: wrap; gap: 12px; }
+    .answer-btn {
+      min-width: 120px; border: 1px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 14px; padding: 13px 22px; font-weight: 650; font-size: 17px;
+      transition: transform .16s ease, background .16s ease, border-color .16s ease;
+    }
+    .answer-btn:hover { border-color: var(--green); background: var(--green-soft); transform: translateY(-1px); }
+    .answer-btn.no { color: var(--muted); }
+    .ghost-btn { border: 0; background: transparent; color: var(--muted); padding: 10px 14px; border-radius: 10px; }
+    .ghost-btn:hover { background: #f1f5f2; color: var(--ink); }
+    .question-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+    .tiny-link { border: 0; background: transparent; color: var(--green); padding: 8px 0; font-weight: 650; }
+
+    .flow-labels { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .flow-label { font-size: 12px; color: var(--muted); background: #f6f8f6; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+
+    .bag-section { transition: opacity .2s ease; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab {
+      border: 1px solid var(--line); background: rgba(255,255,255,.55); color: var(--muted);
+      padding: 10px 16px; border-radius: 999px; font-weight: 650;
+    }
+    .tab:hover { color: var(--ink); border-color: #b9c9bf; }
+    .tab[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .tab .count { display: inline-block; min-width: 1.5em; margin-left: 6px; font-size: 12px; opacity: .7; }
+
+    .bag-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(20px, 3vw, 32px); box-shadow: 0 6px 22px rgba(29, 40, 34, 0.05); }
+    .bag-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; margin-bottom: 20px; }
+    .bag-name { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .bag-desc { margin: 6px 0 0; color: var(--muted); max-width: 48em; }
+    .bag-chip { flex: 0 0 auto; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 6px 10px; }
+    .chip-next { background: var(--green-soft); color: var(--green); }
+    .chip-project { background: var(--blue-soft); color: var(--blue); }
+    .chip-wish { background: var(--clay-soft); color: var(--clay); }
+    .chip-maybe { background: var(--plum-soft); color: var(--plum); }
+
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 24px; align-items: start; }
+    .form-label { display: block; margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 650; }
+    .field { margin-bottom: 14px; }
+    input[type="text"], textarea, select {
+      width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
+      padding: 11px 12px; transition: border-color .16s ease, box-shadow .16s ease;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(47, 107, 94, .10); outline: none; }
+    textarea { min-height: 88px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .primary-btn { border: 0; background: var(--green); color: #fff; border-radius: 12px; padding: 11px 18px; font-weight: 700; }
+    .primary-btn:hover { background: #25594e; }
+    .secondary-btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 10px 14px; font-weight: 650; }
+    .secondary-btn:hover { border-color: var(--green); }
+
+    .pending-blocks { margin: 8px 0 12px; padding: 0; list-style: none; display: grid; gap: 6px; }
+    .pending-blocks li { display: flex; justify-content: space-between; gap: 10px; align-items: center; background: #f7faf8; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; font-size: 13px; }
+    .pending-blocks button { border: 0; background: transparent; color: var(--muted); padding: 2px 6px; }
+    .mini-row { display: flex; gap: 8px; align-items: center; }
+    .mini-row input { flex: 1; }
+    .mini-row select { width: auto; min-width: 94px; }
+
+    .list { display: grid; gap: 12px; }
+    .empty { color: var(--muted); font-size: 14px; border: 1px dashed var(--line); border-radius: 14px; padding: 18px; text-align: center; }
+    .item { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: #fbfcfb; }
+    .item-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .item-title { margin: 0; font-size: 16px; line-height: 1.4; }
+    .item-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pill { font-size: 12px; border-radius: 999px; padding: 3px 8px; background: #eef2ef; color: var(--muted); }
+    .pill.high { background: #f5e3dc; color: #8c432d; }
+    .pill.mid { background: #f5efd9; color: #765d1f; }
+    .pill.low { background: #e8eef7; color: #42618a; }
+    .item-note { margin: 8px 0 0; color: var(--muted); font-size: 14px; white-space: pre-wrap; }
+    .delete-btn { border: 0; background: transparent; color: #9b6b5b; font-size: 12px; padding: 4px; }
+    .blocks { margin: 10px 0 0; padding-left: 1.35em; display: grid; gap: 4px; font-size: 14px; }
+    .blocks li::marker { color: var(--green); }
+    .block-unordered { list-style: disc; }
+
+    .legend { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 13px; display: flex; gap: 20px; flex-wrap: wrap; }
+    .legend b { color: var(--ink); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 28, 24, .38); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
+    .modal-backdrop[hidden] { display: none; }
+    .result-card { width: min(520px, 100%); background: #fff; border-radius: 24px; padding: 26px; box-shadow: 0 24px 80px rgba(0,0,0,.22); border: 1px solid var(--line); animation: pop .2s ease-out; }
+    @keyframes pop { from { transform: translateY(8px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+    .result-kicker { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+    .result-name { margin: 0 0 8px; font-family: "Songti SC", "Noto Serif SC", "STSong", serif; font-size: 36px; line-height: 1.15; letter-spacing: -0.03em; }
+    .result-desc { margin: 0 0 20px; color: var(--muted); }
+    .result-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    @media (max-width: 760px) {
+      .masthead { display: block; }
+      .note { margin-top: 16px; max-width: none; }
+      .workspace { grid-template-columns: 1fr; }
+      .row-2 { grid-template-columns: 1fr; }
+      .bag-head { display: block; }
+      .bag-chip { display: inline-block; margin-top: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div>
+        <div class="wordmark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7.5h16v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11Z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8 7.5V5.8A1.8 1.8 0 0 1 9.8 4h4.4A1.8 1.8 0 0 1 16 5.8v1.7M4 12h16" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          四个袋子
+        </div>
+        <h1>先分袋，<br>再往里放。</h1>
+        <p class="lede">三个是非题，决定你现在想到的这件事落在哪一个袋子里。分完再填内容，不急着给每件事排优先级。</p>
+      </div>
+      <div class="note">有确定日期的事去日历；每天固定做的去滴答；只是流水账的去飞书机器人。这四个袋子只装“未来的事”。</div>
+    </header>
+
+    <main>
+      <section class="question-card" id="questionCard" aria-live="polite">
+        <div class="question-meta">
+          <span id="progressText">问题 1 / 3</span>
+          <span class="progress-dots" id="progressDots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+        </div>
+        <h2 class="question-text" id="questionText"></h2>
+        <p class="question-hint" id="questionHint"></p>
+        <div class="answer-row" id="answerRow">
+          <button class="answer-btn" id="yesBtn" type="button">是</button>
+          <button class="answer-btn no" id="noBtn" type="button">否</button>
+        </div>
+        <div class="question-foot">
+          <button class="ghost-btn" id="backBtn" type="button" hidden>返回上一题</button>
+          <button class="tiny-link" id="restartBtn" type="button">重新开始</button>
+        </div>
+        <div class="flow-labels" aria-label="四个结果">
+          <span class="flow-label">下一步：已决定，一次做完</span>
+          <span class="flow-label">项目 / 计划：已决定，需要多步</span>
+          <span class="flow-label">愿望：没决定，大而具体</span>
+          <span class="flow-label">Maybe：没决定，小而精确</span>
+        </div>
+      </section>
+
+      <section class="bag-section" id="bagSection">
+        <div class="tabs" role="tablist" aria-label="四个袋子">
+          <button class="tab" role="tab" data-bag="next" aria-selected="true">下一步 <span class="count" data-count="next">0</span></button>
+          <button class="tab" role="tab" data-bag="project" aria-selected="false">项目 / 计划 <span class="count" data-count="project">0</span></button>
+          <button class="tab" role="tab" data-bag="wish" aria-selected="false">愿望 <span class="count" data-count="wish">0</span></button>
+          <button class="tab" role="tab" data-bag="maybe" aria-selected="false">Maybe <span class="count" data-count="maybe">0</span></button>
+        </div>
+
+        <div class="bag-panel" id="bagPanel"></div>
+        <div class="legend">
+          <span><b>日期确定</b> → 日历</span>
+          <span><b>每天固定</b> → 滴答清单</span>
+          <span><b>只记流水账</b> → 飞书机器人</span>
+          <span><b>原型说明</b>：刷新页面会清空填写内容</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="resultBackdrop" hidden>
+    <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultName">
+      <p class="result-kicker">落到这个袋子</p>
+      <h2 class="result-name" id="resultName"></h2>
+      <p class="result-desc" id="resultDesc"></p>
+      <div class="result-actions">
+        <button class="primary-btn" id="goBagBtn" type="button">放进这个袋子</button>
+        <button class="secondary-btn" id="redoBtn" type="button">重新回答</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const bagInfo = {
+      next: {
+        name: "下一步",
+        chip: "下一步",
+        chipClass: "chip-next",
+        desc: "已经决定要做、一次就能做完的具体动作。它需要你主动开始，但不用拆成多步。",
+        formTitle: "填一条下一步"
+      },
+      project: {
+        name: "项目 / 计划",
+        chip: "项目 / 计划",
+        chipClass: "chip-project",
+        desc: "已经决定要做、需要多步或会持续一段时间的事。项目偏“要达成的结果”，计划偏“未来会发生的安排”，它们共用这个袋子；用状态区分就好。",
+        formTitle: "新建项目或计划"
+      },
+      wish: {
+        name: "愿望",
+        chip: "愿望",
+        chipClass: "chip-wish",
+        desc: "还没决定一定会做，但它是大的、具体的、带有主旨或指导意义的事。可以先记着，不欠你。",
+        formTitle: "写下一个愿望"
+      },
+      maybe: {
+        name: "Maybe",
+        chip: "Maybe",
+        chipClass: "chip-maybe",
+        desc: "还没决定一定会做，而且它是小的、精确的、不太所谓的事。做不做都行，所以叫 Maybe。",
+        formTitle: "记一个 Maybe"
+      }
+    };
+
+    const questions = {
+      q1: {
+        text: "你现在想的这件事，你是一定会去做的吗？",
+        hint: "哪怕日期还没定，只要已经决定“会去做”，就选“是”。还没决定、只是想想，选“否”。",
+        yes: "q2",
+        no: "q3"
+      },
+      q2: {
+        text: "它是一次就能做完的具体动作吗？",
+        hint: "能写出“动词 + 对象”，一次做完 → 是；需要多步、要持续一阵，或者是一个安排 → 否。",
+        yes: "next",
+        no: "project"
+      },
+      q3: {
+        text: "它是一件大而具体、带有主旨或指导意义的事吗？",
+        hint: "大的、值得记的、有“为什么” → 是（愿望）；小的、精确到有点琐碎、不太所谓 → 否（Maybe）。",
+        yes: "wish",
+        no: "maybe"
+      }
+    };
+
+    const state = {
+      question: "q1",
+      history: [],
+      result: null,
+      activeBag: "next",
+      items: { next: [], project: [], wish: [], maybe: [] },
+      pendingBlocks: []
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+    const questionText = $("#questionText");
+    const questionHint = $("#questionHint");
+    const progressText = $("#progressText");
+    const progressDots = $("#progressDots");
+    const yesBtn = $("#yesBtn");
+    const noBtn = $("#noBtn");
+    const backBtn = $("#backBtn");
+    const restartBtn = $("#restartBtn");
+    const resultBackdrop = $("#resultBackdrop");
+    const resultName = $("#resultName");
+    const resultDesc = $("#resultDesc");
+    const goBagBtn = $("#goBagBtn");
+    const redoBtn = $("#redoBtn");
+    const bagPanel = $("#bagPanel");
+
+    function currentQuestionNumber() {
+      if (state.question === "q1") return 1;
+      if (state.question === "q2") return 2;
+      return 3;
+    }
+
+    function renderQuestion() {
+      const q = questions[state.question];
+      questionText.textContent = q.text;
+      questionHint.textContent = q.hint;
+      progressText.textContent = `问题 ${currentQuestionNumber()} / 3`;
+      [...progressDots.children].forEach((dot, index) => {
+        dot.classList.toggle("on", index < currentQuestionNumber());
+      });
+      backBtn.hidden = state.history.length === 0;
+    }
+
+    function answer(value) {
+      const q = questions[state.question];
+      const next = value === "yes" ? q.yes : q.no;
+      state.history.push(state.question);
+      if (bagInfo[next]) {
+        state.result = next;
+        showResult(next);
+        return;
+      }
+      state.question = next;
+      renderQuestion();
+    }
+
+    function showResult(bagKey) {
+      const bag = bagInfo[bagKey];
+      resultName.textContent = bag.name;
+      resultDesc.textContent = bag.desc;
+      resultBackdrop.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeResult() {
+      resultBackdrop.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    function goToBag(bagKey) {
+      state.activeBag = bagKey;
+      closeResult();
+      renderTabs();
+      renderBagPanel();
+      document.querySelector(`.tab[data-bag="${bagKey}"]`)?.focus();
+      $("#bagSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderTabs() {
+      document.querySelectorAll(".tab").forEach((tab) => {
+        const isActive = tab.dataset.bag === state.activeBag;
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+      Object.keys(state.items).forEach((key) => {
+        const count = document.querySelector(`[data-count="${key}"]`);
+        if (count) count.textContent = state.items[key].length;
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function renderBagPanel() {
+      const bagKey = state.activeBag;
+      const bag = bagInfo[bagKey];
+      const items = state.items[bagKey];
+
+      let form = "";
+      if (bagKey === "next") {
+        form = `
+          <form id="itemForm">
+            <div>
+              <div class="field">
+                <label class="form-label" for="title">动作</label>
+                <input id="title" type="text" placeholder="例如：回家记得用音响" required>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label class="form-label" for="importance">重要性</label>
+                  <select id="importance">
+                    <option value="高">高</option>
+                    <option value="中" selected>中</option>
+                    <option value="低">低</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="form-label" for="note">备注</label>
+                  <input id="note" type="text" placeholder="可空">
+                </div>
+              </div>
+              <button class="primary-btn" type="submit">保存下一步</button>
+            </div>
+            <div>
+              <p class="bag-desc">一次动作，只有一个动作；如果它需要多步，就放回“项目 / 计划”。</p>
+            </div>
+          </form>`;
+      } else if (bagKey === "project") {
+        form = `
+          <form id="itemForm">
+            <div>
+              <div class="field">
+                <label class="form-label" for="title">标题</label>
+                <input id="title" type="text" placeholder="例如：回杭州 / 找工作" required>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label class="form-label" for="kind">是项目还是计划</label>
+                  <select id="kind">
+                    <option value="项目">项目（要达成的结果）</option>
+                    <option value="计划">计划（未来会发生的安排）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="form-label" for="status">状态</label>
+                  <select id="status">
+                    <option value="推进中">推进中</option>
+                    <option value="等日期">等日期</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label class="form-label" for="nextAction">下一步（不清晰可以先空着）</label>
+                <input id="nextAction" type="text" placeholder="例如：查杭州租车 / 投一份简历">
+              </div>
+              <div class="field">
+                <label class="form-label" for="blockText">里面有哪些小块</label>
+                <div class="mini-row">
+                  <input id="blockText" type="text" placeholder="例如：装监控卡">
+                  <select id="blockOrder" aria-label="小块顺序">
+                    <option value="unordered">无序</option>
+                    <option value="ordered">有序</option>
+                  </select>
+                  <button class="secondary-btn" id="addBlockBtn" type="button">加一块</button>
+                </div>
+                <ul class="pending-blocks" id="pendingBlocks"></ul>
+              </div>
+              <button class="primary-btn" type="submit">保存项目 / 计划</button>
+            </div>
+            <div>
+              <p class="bag-desc">项目 / 计划共用一个袋子。项目有“下一步”，计划可以只有“到时候”的清单；状态随时改。</p>
+            </div>
+          </form>`;
+      } else if (bagKey === "wish") {
+        form = `
+          <form id="itemForm">
+            <div>
+              <div class="field">
+                <label class="form-label" for="title">愿望</label>
+                <input id="title" type="text" placeholder="例如：去哈巴雪山" required>
+              </div>
+              <div class="field">
+                <label class="form-label" for="why">主旨 / 为什么</label>
+                <textarea id="why" placeholder="如果这辈子没做，为什么会在意？它属于哪个更大的主题？"></textarea>
+              </div>
+              <div class="field">
+                <label class="form-label" for="note">具体画面</label>
+                <input id="note" type="text" placeholder="可空">
+              </div>
+              <button class="primary-btn" type="submit">保存愿望</button>
+            </div>
+            <div>
+              <p class="bag-desc">愿望是大的、具体的、有主旨的，不是随手记的小事；它可以一直待在这里，不欠你。</p>
+            </div>
+          </form>`;
+      } else {
+        form = `
+          <form id="itemForm">
+            <div>
+              <div class="field">
+                <label class="form-label" for="title">Maybe</label>
+                <input id="title" type="text" placeholder="例如：试试某家店 / 买蛋白粉" required>
+              </div>
+              <div class="field">
+                <label class="form-label" for="note">备注</label>
+                <input id="note" type="text" placeholder="可空">
+              </div>
+              <button class="primary-btn" type="submit">保存 Maybe</button>
+            </div>
+            <div>
+              <p class="bag-desc">小的、精确的、不太所谓的事。用英文 Maybe，提醒自己它不需要被当成承诺。</p>
+            </div>
+          </form>`;
+      }
+
+      bagPanel.innerHTML = `
+        <div class="bag-head">
+          <div>
+            <h2 class="bag-name">${escapeHtml(bag.name)}</h2>
+            <p class="bag-desc">${escapeHtml(bag.desc)}</p>
+          </div>
+          <span class="bag-chip ${bag.chipClass}">${escapeHtml(bag.chip)}</span>
+        </div>
+        <div class="workspace">
+          <div>${form}</div>
+          <div>
+            <div class="form-label">已经放进来的</div>
+            <div class="list" id="itemList"></div>
+          </div>
+        </div>`;
+
+      // The form markup above contains a nested workspace; restore single-column measure
+      bagPanel.querySelectorAll(".workspace").forEach((el) => {
+        if (el.closest("form")) return;
+        el.style.marginTop = "0";
+      });
+
+      renderItems();
+      bindForm(bagKey);
+    }
+
+    function renderItems() {
+      const list = $("#itemList");
+      if (!list) return;
+      const items = state.items[state.activeBag];
+      if (!items.length) {
+        list.innerHTML = `<div class="empty">这个袋子还是空的。填一条试试。</div>`;
+        return;
+      }
+      list.innerHTML = items.map((item) => itemHtml(item, state.activeBag)).join("");
+      list.querySelectorAll("[data-delete]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.delete;
+          state.items[state.activeBag] = state.items[state.activeBag].filter((item) => item.id !== id);
+          renderTabs();
+          renderItems();
+        });
+      });
+    }
+
+    function itemHtml(item, bagKey) {
+      const deleteButton = `<button class="delete-btn" type="button" data-delete="${item.id}" aria-label="删除">删除</button>`;
+      if (bagKey === "next") {
+        return `
+          <article class="item">
+            <div class="item-top"><h3 class="item-title">${escapeHtml(item.title)}</h3>${deleteButton}</div>
+            <div class="item-meta"><span class="pill ${item.importance === "高" ? "high" : item.importance === "中" ? "mid" : "low"}">重要性：${escapeHtml(item.importance)}</span></div>
+            ${item.note ? `<p class="item-note">${escapeHtml(item.note)}</p>` : ""}
+          </article>`;
+      }
+      if (bagKey === "project") {
+        const ordered = item.blocks.filter((block) => block.ordered);
+        const unordered = item.blocks.filter((block) => !block.ordered);
+        const blocksHtml = `
+          ${ordered.length ? `<ol class="blocks">${ordered.map((block) => `<li>${escapeHtml(block.text)}</li>`).join("")}</ol>` : ""}
+          ${unordered.length ? `<ul class="blocks block-unordered">${unordered.map((block) => `<li>${escapeHtml(block.text)}</li>`).join("")}</ul>` : ""}`;
+        return `
+          <article class="item">
+            <div class="item-top"><h3 class="item-title">${escapeHtml(item.title)}</h3>${deleteButton}</div>
+            <div class="item-meta">
+              <span class="pill">${escapeHtml(item.kind)}</span>
+              <span class="pill">${escapeHtml(item.status)}</span>
+            </div>
+            ${item.nextAction ? `<p class="item-note"><strong>下一步：</strong>${escapeHtml(item.nextAction)}</p>` : ""}
+            ${blocksHtml}
+          </article>`;
+      }
+      if (bagKey === "wish") {
+        return `
+          <article class="item">
+            <div class="item-top"><h3 class="item-title">${escapeHtml(item.title)}</h3>${deleteButton}</div>
+            ${item.why ? `<p class="item-note"><strong>为什么：</strong>${escapeHtml(item.why)}</p>` : ""}
+            ${item.note ? `<p class="item-note">${escapeHtml(item.note)}</p>` : ""}
+          </article>`;
+      }
+      return `
+        <article class="item">
+          <div class="item-top"><h3 class="item-title">${escapeHtml(item.title)}</h3>${deleteButton}</div>
+          ${item.note ? `<p class="item-note">${escapeHtml(item.note)}</p>` : ""}
+        </article>`;
+    }
+
+    function bindForm(bagKey) {
+      const form = $("#itemForm");
+      if (!form) return;
+      if (bagKey === "project") {
+        renderPendingBlocks();
+        $("#addBlockBtn").addEventListener("click", () => {
+          const text = $("#blockText").value.trim();
+          if (!text) return;
+          state.pendingBlocks.push({ text, ordered: $("#blockOrder").value === "ordered" });
+          $("#blockText").value = "";
+          renderPendingBlocks();
+          $("#blockText").focus();
+        });
+      }
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const id = `${bagKey}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        const item = { id, title: $("#title").value.trim() };
+        if (!item.title) return;
+        if (bagKey === "next") {
+          item.importance = $("#importance").value;
+          item.note = $("#note").value.trim();
+        } else if (bagKey === "project") {
+          item.kind = $("#kind").value;
+          item.status = $("#status").value;
+          item.nextAction = $("#nextAction").value.trim();
+          item.blocks = [...state.pendingBlocks];
+        } else if (bagKey === "wish") {
+          item.why = $("#why").value.trim();
+          item.note = $("#note").value.trim();
+        } else {
+          item.note = $("#note").value.trim();
+        }
+        state.items[bagKey].push(item);
+        state.pendingBlocks = [];
+        renderTabs();
+        renderBagPanel();
+        $("#title")?.focus();
+      });
+    }
+
+    function renderPendingBlocks() {
+      const pending = $("#pendingBlocks");
+      if (!pending) return;
+      if (!state.pendingBlocks.length) {
+        pending.innerHTML = "";
+        return;
+      }
+      pending.innerHTML = state.pendingBlocks.map((block, index) => `
+        <li>
+          <span>${block.ordered ? `${index + 1}.` : "•"} ${escapeHtml(block.text)}</span>
+          <button type="button" data-remove-block="${index}" aria-label="移除小块">×</button>
+        </li>`).join("");
+      pending.querySelectorAll("[data-remove-block]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.pendingBlocks.splice(Number(btn.dataset.removeBlock), 1);
+          renderPendingBlocks();
+        });
+      });
+    }
+
+    yesBtn.addEventListener("click", () => answer("yes"));
+    noBtn.addEventListener("click", () => answer("no"));
+    backBtn.addEventListener("click", () => {
+      if (!state.history.length) return;
+      state.question = state.history.pop();
+      state.result = null;
+      renderQuestion();
+    });
+    restartBtn.addEventListener("click", () => {
+      state.question = "q1";
+      state.history = [];
+      state.result = null;
+      renderQuestion();
+    });
+    goBagBtn.addEventListener("click", () => goToBag(state.result || "next"));
+    redoBtn.addEventListener("click", () => {
+      closeResult();
+      state.result = null;
+      state.question = "q1";
+      state.history = [];
+      renderQuestion();
+    });
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.activeBag = tab.dataset.bag;
+        state.pendingBlocks = [];
+        renderTabs();
+        renderBagPanel();
+      });
+    });
+    resultBackdrop.addEventListener("click", (event) => {
+      if (event.target === resultBackdrop) closeResult();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !resultBackdrop.hidden) closeResult();
+    });
+
+    renderQuestion();
+    renderTabs();
+    renderBagPanel();
+  </script>
+</body>
+</html>
