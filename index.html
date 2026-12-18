@@ -43,13 +43,26 @@
       outline-offset: 2px;
     }
 
-    .shell { max-width: 1120px; margin: 0 auto; padding: 36px 20px 72px; }
-    .masthead { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
-    .wordmark { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.12em; font-size: 13px; color: var(--green); }
+    .shell { width: 100%; min-height: 100vh; min-height: 100dvh; padding: 24px clamp(16px, 2.5vw, 48px) 64px; }
+    #guideView { max-width: 1040px; margin-inline: auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; margin-bottom: 22px; }
+    .wordmark { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.12em; font-size: 13px; color: var(--green); }
     .wordmark svg { width: 22px; height: 22px; }
-    h1 { margin: 10px 0 8px; font-family: "Songti SC", "Noto Serif SC", "STSong", serif; font-size: clamp(34px, 5vw, 58px); letter-spacing: -0.04em; line-height: 1.1; font-weight: 700; }
-    .lede { margin: 0; max-width: 34em; color: var(--muted); font-size: 17px; }
-    .note { max-width: 260px; border-left: 3px solid var(--green); padding-left: 14px; color: var(--muted); font-size: 13px; align-self: flex-end; }
+    .view-nav { display: inline-flex; gap: 6px; padding: 5px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.6); }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .save-state { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); background: rgba(255,255,255,.65); border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; white-space: nowrap; }
+    .save-state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #8aa59a; display: block; }
+    .save-state.warn::before { background: #c77b4a; }
+    .ghost-link { border: 0; background: transparent; color: var(--green); font-size: 12px; font-weight: 650; padding: 7px 4px; }
+    .ghost-link:hover { text-decoration: underline; }
+    .nav-btn { border: 0; background: transparent; color: var(--muted); padding: 8px 15px; border-radius: 999px; font-weight: 650; font-size: 14px; }
+    .nav-btn:hover { color: var(--ink); }
+    .nav-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+    .hero { margin-bottom: 22px; }
+    h1 { margin: 0 0 8px; font-family: "Songti SC", "Noto Serif SC", "STSong", serif; font-size: clamp(34px, 5vw, 56px); letter-spacing: -0.04em; line-height: 1.1; font-weight: 700; }
+    .lede { margin: 0; max-width: 36em; color: var(--muted); font-size: 17px; }
+    .note { max-width: 280px; border-left: 3px solid var(--green); padding-left: 14px; color: var(--muted); font-size: 13px; margin-top: 16px; }
 
     .question-card {
       position: relative;
@@ -87,12 +100,14 @@
     .ghost-btn:hover { background: #f1f5f2; color: var(--ink); }
     .question-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
     .tiny-link { border: 0; background: transparent; color: var(--green); padding: 8px 0; font-weight: 650; }
-
     .flow-labels { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
     .flow-label { font-size: 12px; color: var(--muted); background: #f6f8f6; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
 
+    .browse-head { margin: 0 0 22px; }
+    .browse-head h1 { font-size: clamp(28px, 4vw, 42px); }
+
     .bag-section { transition: opacity .2s ease; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tabs { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; padding: 12px 0; background: rgba(237,242,238,.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
     .tab {
       border: 1px solid var(--line); background: rgba(255,255,255,.55); color: var(--muted);
       padding: 10px 16px; border-radius: 999px; font-weight: 650;
@@ -101,8 +116,25 @@
     .tab[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
     .tab .count { display: inline-block; min-width: 1.5em; margin-left: 6px; font-size: 12px; opacity: .7; }
 
-    .bag-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(20px, 3vw, 32px); box-shadow: 0 6px 22px rgba(29, 40, 34, 0.05); }
-    .bag-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; margin-bottom: 20px; }
+    .bag-panel { min-width: 0; }
+    .entry-section { min-width: 0; padding: clamp(20px, 2vw, 30px); background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); scroll-margin-top: 85px; }
+    .entry-head,.collection-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .entry-head { margin-bottom: 18px; }
+    .section-eyebrow { margin: 0 0 3px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--green); }
+    .entry-head h3,.collection-head h3 { margin: 0; font-size: 21px; letter-spacing: -.025em; }
+    .section-jump { color: var(--green); font-size: 13px; font-weight: 650; text-decoration: none; }
+    .section-jump:hover { text-decoration: underline; }
+    .collection-section { min-width: 0; min-height: 48vh; scroll-margin-top: 85px; }
+    .collection-head { padding: 4px 0 18px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+    .collection-head p:last-child { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .collection-head .list-toolbar { margin-top: 0; gap: 18px; }
+    .entry-section form { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); align-items: start; gap: 16px 24px; }
+    .entry-section form > .field,.entry-section form > .row-2 { grid-column: span 2; min-width: 0; margin-bottom: 0; }
+    .entry-section form > button,.entry-section form > .append-hint { grid-column: 1 / -1; justify-self: start; }
+    .entry-section form > .append-hint { margin: 0; }
+    .entry-section .field:last-of-type { margin-bottom: 0; }
+    .entry-section .row-2 .field { min-width: 0; margin-bottom: 0; }
+    .bag-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; margin-bottom: 18px; }
     .bag-name { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
     .bag-desc { margin: 6px 0 0; color: var(--muted); max-width: 48em; }
     .bag-chip { flex: 0 0 auto; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 6px 10px; }
@@ -111,7 +143,14 @@
     .chip-wish { background: var(--clay-soft); color: var(--clay); }
     .chip-maybe { background: var(--plum-soft); color: var(--plum); }
 
-    .workspace { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 24px; align-items: start; }
+    .placement-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 0 18px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+    .placement-label { font-size: 13px; color: var(--muted); font-weight: 650; margin-right: 4px; }
+    .seg-btn { border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 650; }
+    .seg-btn:hover { border-color: var(--green); color: var(--ink); }
+    .seg-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
+    .append-hint { margin: -6px 0 14px; color: var(--muted); font-size: 13px; }
+
+    .workspace { display: grid; grid-template-columns: minmax(0,1fr); gap: 32px; }
     .form-label { display: block; margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 650; }
     .field { margin-bottom: 14px; }
     input[type="text"], textarea, select {
@@ -129,24 +168,28 @@
 
     .pending-blocks { margin: 8px 0 12px; padding: 0; list-style: none; display: grid; gap: 6px; }
     .pending-blocks li { display: flex; justify-content: space-between; gap: 10px; align-items: center; background: #f7faf8; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; font-size: 13px; }
-    .pending-blocks button { border: 0; background: transparent; color: var(--muted); padding: 2px 6px; }
+    .pending-blocks li span { min-width: 0; overflow-wrap: anywhere; }
+    .pending-blocks button { flex-shrink: 0; border: 0; background: transparent; color: var(--muted); padding: 2px 6px; }
     .mini-row { display: flex; gap: 8px; align-items: center; }
-    .mini-row input { flex: 1; }
+    .mini-row input { flex: 1; min-width: 0; }
     .mini-row select { width: auto; min-width: 94px; }
 
-    .list { display: grid; gap: 12px; }
+    .list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,460px),1fr)); gap: 20px; align-items: start; }
+    .list > .empty { grid-column: 1 / -1; min-height: 180px; display: grid; place-items: center; background: rgba(255,255,255,.55); }
+    .item-meta > .form-label { margin-bottom: 0; display: flex; align-items: center; gap: 8px; }
+    .item-meta select { width: auto; min-width: 125px; padding: 6px 10px; font-size: 13px; }
     .empty { color: var(--muted); font-size: 14px; border: 1px dashed var(--line); border-radius: 14px; padding: 18px; text-align: center; }
-    .item { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: #fbfcfb; }
+    .item { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 1.8vw, 28px); background: var(--surface); box-shadow: 0 4px 18px rgba(29,40,34,.035); }
     .item-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-    .item-title { margin: 0; font-size: 16px; line-height: 1.4; }
+    .item-title { margin: 0; font-size: 19px; line-height: 1.45; }
     .item-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .pill { font-size: 12px; border-radius: 999px; padding: 3px 8px; background: #eef2ef; color: var(--muted); }
     .pill.high { background: #f5e3dc; color: #8c432d; }
     .pill.mid { background: #f5efd9; color: #765d1f; }
     .pill.low { background: #e8eef7; color: #42618a; }
-    .item-note { margin: 8px 0 0; color: var(--muted); font-size: 14px; white-space: pre-wrap; }
+    .item-note { margin: 12px 0 0; color: var(--muted); font-size: 15px; white-space: pre-wrap; }
     .delete-btn { border: 0; background: transparent; color: #9b6b5b; font-size: 12px; padding: 4px; }
-    .blocks { margin: 10px 0 0; padding-left: 1.35em; display: grid; gap: 4px; font-size: 14px; }
+    .blocks { margin: 16px 0 0; padding-left: 1.35em; display: grid; gap: 9px; font-size: 15px; }
     .blocks li::marker { color: var(--green); }
     .block-unordered { list-style: disc; }
 
@@ -162,11 +205,38 @@
     .result-desc { margin: 0 0 20px; color: var(--muted); }
     .result-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
+    .okr-link { display:inline-block; padding:9px 14px; border-radius:12px; background:var(--blue); color:white; font-size:14px; font-weight:700; text-decoration:none; }
+    .item-actions,.list-toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
+    .item-actions button { padding:5px 9px; font-size:12px; }
+    .item.done .item-title { color:var(--muted); text-decoration:line-through; }
+    .block-check { display:flex; align-items:baseline; gap:8px; }
+    .block-check input { flex: 0 0 auto; }
+    .block-check span { min-width: 0; }
+    .block-check.done span { color:var(--muted); text-decoration:line-through; }
+    .item details { margin-top:8px; color:var(--muted); font-size:13px; }
+    dialog { border:1px solid var(--line); border-radius:20px; padding:24px; width:min(600px,calc(100% - 28px)); max-height:88vh; overflow-y:auto; color:var(--ink); }
+    dialog::backdrop { background:rgba(20,28,24,.4); }
+    dialog h2 { margin-top:0; }
+    dialog textarea { min-height:100px; }
+    .dialog-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .dialog-error,.duplicate-note { color:#9a432c; }
+    .import-row { border-top:1px solid var(--line); padding:12px 0; display:grid; gap:6px; }
+    .import-row>label { font-weight:650; }
+    .import-row>span,.import-row small { font-size:13px; }
+    .history-text { white-space:pre-wrap; font-size:12px; }
     @media (max-width: 760px) {
-      .masthead { display: block; }
-      .note { margin-top: 16px; max-width: none; }
-      .workspace { grid-template-columns: 1fr; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .topbar-right { width: 100%; justify-content: flex-start; }
+      .entry-section form { grid-template-columns: minmax(0,1fr); gap: 16px; }
+      .entry-section form > .field,.entry-section form > .row-2 { grid-column: 1; }
+      .list { grid-template-columns: minmax(0,1fr); }
       .row-2 { grid-template-columns: 1fr; }
+      .mini-row { flex-wrap: wrap; }
+      .mini-row input { flex-basis: 100%; }
+      .tabs { gap: 6px; }
+      .tab { padding: 8px 11px; }
+      .collection-head .list-toolbar { width: 100%; justify-content: space-between; }
+      .entry-section,.collection-section { scroll-margin-top: 140px; }
       .bag-head { display: block; }
       .bag-chip { display: inline-block; margin-top: 10px; }
     }
@@ -177,22 +247,38 @@
 </head>
 <body>
   <div class="shell">
-    <header class="masthead">
-      <div>
-        <div class="wordmark">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 7.5h16v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11Z" stroke="currentColor" stroke-width="1.6"/>
-            <path d="M8 7.5V5.8A1.8 1.8 0 0 1 9.8 4h4.4A1.8 1.8 0 0 1 16 5.8v1.7M4 12h16" stroke="currentColor" stroke-width="1.6"/>
-          </svg>
-          四个袋子
-        </div>
-        <h1>先分袋，<br>再往里放。</h1>
-        <p class="lede">三个是非题，决定你现在想到的这件事落在哪一个袋子里。分完再填内容，不急着给每件事排优先级。</p>
+    <header class="topbar">
+      <div class="wordmark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7.5h16v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11Z" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M8 7.5V5.8A1.8 1.8 0 0 1 9.8 4h4.4A1.8 1.8 0 0 1 16 5.8v1.7M4 12h16" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        四个袋子
       </div>
-      <div class="note">有确定日期的事去日历；每天固定做的去滴答；只是流水账的去飞书机器人。这四个袋子只装“未来的事”。</div>
+      <div class="topbar-right">
+        <a class="ghost-link" href="https://www.feishu.cn/" target="_blank" rel="noopener noreferrer">↗ 去飞书整理</a>
+        <a class="okr-link" href="https://okr.feishu.cn/" target="_blank" rel="noopener noreferrer">↗ 我的飞书 OKR</a>
+        <nav class="view-nav" aria-label="页面">
+          <button class="nav-btn" type="button" data-view="guide" aria-pressed="true">问题录入</button>
+          <button class="nav-btn" type="button" data-view="browse" aria-pressed="false">查看袋子</button>
+        </nav>
+        <span class="save-state" id="saveState" title="数据保存在当前浏览器本地">本地保存中…</span>
+        <button class="ghost-link" id="syncNowBtn" type="button">立即同步</button>
+        <button class="ghost-link" id="retryBtn" type="button">重试失败项</button>
+        <button class="ghost-link" id="importBtn" type="button">导入与查重</button>
+        <button class="ghost-link" id="exportBtn" type="button">导出 JSON</button>
+      </div>
     </header>
 
-    <main>
+    <p id="syncDetail" role="status" style="font-size:13px;color:var(--muted)"></p>
+    <details id="conflictNotice" hidden><summary id="conflictSummary">有未提交的本地副本</summary><p>飞书版本已保留。以下是没有覆盖到飞书的本地修改，可复制后到飞书整理；导出 JSON 也会保留这些副本。</p><pre id="conflictCopies" style="white-space:pre-wrap"></pre><button class="secondary-btn" id="reviewConflicts" type="button">我已检查这些副本</button></details>
+    <section id="guideView">
+      <div class="hero">
+        <h1>先分袋，<br>再往里放。</h1>
+        <p class="lede">三个是非题，决定你现在想到的这件事落在哪一个袋子里。分完再填内容，不急着给每件事排优先级。</p>
+        <div class="note">有确定日期的事去日历；每天固定做的去滴答；只是流水账的去飞书机器人。这四个袋子只装“未来的事”。</div>
+      </div>
+
       <section class="question-card" id="questionCard" aria-live="polite">
         <div class="question-meta">
           <span id="progressText">问题 1 / 3</span>
@@ -215,24 +301,31 @@
           <span class="flow-label">Maybe：没决定，小而精确</span>
         </div>
       </section>
+    </section>
 
-      <section class="bag-section" id="bagSection">
-        <div class="tabs" role="tablist" aria-label="四个袋子">
-          <button class="tab" role="tab" data-bag="next" aria-selected="true">下一步 <span class="count" data-count="next">0</span></button>
-          <button class="tab" role="tab" data-bag="project" aria-selected="false">项目 / 计划 <span class="count" data-count="project">0</span></button>
-          <button class="tab" role="tab" data-bag="wish" aria-selected="false">愿望 <span class="count" data-count="wish">0</span></button>
-          <button class="tab" role="tab" data-bag="maybe" aria-selected="false">Maybe <span class="count" data-count="maybe">0</span></button>
-        </div>
+    <section id="browseView" hidden>
+      <div class="browse-head">
+        <h1>四个袋子里现在有什么</h1>
+        <p class="lede">这里显示飞书内容和尚未上传的输入。已同步后可到飞书整理；回到这里会重新读取飞书。</p>
+      </div>
+    </section>
 
-        <div class="bag-panel" id="bagPanel"></div>
-        <div class="legend">
-          <span><b>日期确定</b> → 日历</span>
-          <span><b>每天固定</b> → 滴答清单</span>
-          <span><b>只记流水账</b> → 飞书机器人</span>
-          <span><b>原型说明</b>：刷新页面会清空填写内容</span>
-        </div>
-      </section>
-    </main>
+    <section class="bag-section" id="bagSection" hidden>
+      <div class="tabs" role="tablist" aria-label="四个袋子">
+        <button class="tab" role="tab" data-bag="next" aria-selected="true">下一步 <span class="count" data-count="next">0</span></button>
+        <button class="tab" role="tab" data-bag="project" aria-selected="false">项目 / 计划 <span class="count" data-count="project">0</span></button>
+        <button class="tab" role="tab" data-bag="wish" aria-selected="false">愿望 <span class="count" data-count="wish">0</span></button>
+        <button class="tab" role="tab" data-bag="maybe" aria-selected="false">Maybe <span class="count" data-count="maybe">0</span></button>
+      </div>
+
+      <div class="bag-panel" id="bagPanel"></div>
+      <div class="legend">
+        <span><b>日期确定</b> → 日历</span>
+        <span><b>每天固定</b> → 滴答清单</span>
+        <span><b>只记流水账</b> → 飞书机器人</span>
+        <span><b>本地优先</b>：保存成功后可刷新恢复；未提交的表单仍是草稿</span>
+      </div>
+    </section>
   </div>
 
   <div class="modal-backdrop" id="resultBackdrop" hidden>
@@ -247,6 +340,41 @@
     </div>
   </div>
 
+  <dialog id="editDialog" aria-labelledby="editDialogTitle">
+    <h2 id="editDialogTitle">编辑与移动</h2>
+    <form id="editForm">
+      <div class="field"><label class="form-label" for="editTitle">标题</label><input id="editTitle" type="text" required></div>
+      <div class="field"><label class="form-label" for="editBag">放在哪个袋子</label><select id="editBag"><option value="next">下一步</option><option value="project">项目 / 计划</option><option value="wish">愿望</option><option value="maybe">Maybe</option></select></div>
+      <p id="moveNotice" class="append-hint"></p>
+      <label id="blockMoveConfirm" hidden><input id="preserveBlocks" type="checkbox">我确认全部小块随条目保留，不拆分或删除。</label>
+      <div class="field" id="editStatusField"><label class="form-label" for="editStatus">状态</label><select id="editStatus"></select></div>
+      <div class="field" id="editImportanceField"><label class="form-label" for="editImportance">重要性</label><select id="editImportance"><option>高</option><option>中</option><option>低</option></select></div>
+      <div id="editProjectFields"><div class="field"><label class="form-label" for="editKind">类型</label><select id="editKind"><option>项目</option><option>计划</option></select></div>
+      <div class="field"><label class="form-label" for="editNext">下一步提示（仅文字，不创建另一条任务）</label><input id="editNext" type="text"></div></div>
+      <div class="field"><label class="form-label" for="editWhy">主旨 / 为什么（可空）</label><textarea id="editWhy"></textarea></div>
+      <div class="field"><label class="form-label" for="editNote">备注（可空）</label><textarea id="editNote"></textarea></div>
+      <div id="editBlocks"></div>
+      <div class="field" id="editAddBlockSection"><label class="form-label" for="editNewBlock">继续增加小块（回车只加一块）</label>
+        <div class="mini-row"><input id="editNewBlock" type="text" placeholder="继续输入一个小块"><select id="editBlockOrder" aria-label="新增小块顺序"><option value="unordered">无序</option><option value="ordered">有序</option></select><button class="secondary-btn" id="editAddBlockBtn" type="button">加一块</button></div>
+      </div>
+      <details><summary>本地操作历史</summary><p class="history-text" id="editHistory"></p></details>
+      <p id="editorError" class="dialog-error" role="alert"></p>
+      <div class="dialog-actions"><button class="primary-btn" type="submit">保存修改</button><button class="secondary-btn" id="editCancel" type="button">取消</button></div>
+    </form>
+  </dialog>
+  <dialog id="importDialog" aria-labelledby="importDialogTitle">
+    <h2 id="importDialogTitle">导入前预览与查重</h2>
+    <p class="append-hint">粘贴每行一条的文本，或选择 JSON / 文本文件。先预览和调整袋子，再确认写入本地；不会重放备份中的旧同步队列。</p>
+    <div class="field"><label class="form-label" for="importFile">选择文件（可选，最多 5 MB）</label><input id="importFile" type="file" accept=".json,.txt,application/json,text/plain"></div>
+    <div class="field"><label class="form-label" for="importDefaultBag">未标明分类的内容默认放入</label><select id="importDefaultBag"><option value="next">下一步</option><option value="project">项目 / 计划</option><option value="wish">愿望</option><option value="maybe">Maybe</option></select></div>
+    <div class="field"><label class="form-label" for="importInput">待导入内容</label><textarea id="importInput" rows="6"></textarea></div>
+    <button class="secondary-btn" id="previewImport" type="button">生成预览</button>
+    <p id="importSummary" role="status"></p><p id="importError" class="dialog-error" role="alert"></p>
+    <div id="importRows"></div>
+    <div class="dialog-actions"><button class="primary-btn" id="confirmImport" type="button" disabled>确认导入选中内容</button><button class="secondary-btn" id="importCancel" type="button">取消</button></div>
+  </dialog>
+
+  <script src="local-data.js"></script>
   <script>
     const bagInfo = {
       next: {
@@ -301,15 +429,25 @@
     };
 
     const state = {
+      view: "guide",
       question: "q1",
       history: [],
       result: null,
       activeBag: "next",
+      placement: "new",
       items: { next: [], project: [], wish: [], maybe: [] },
-      pendingBlocks: []
+      pendingBlocks: [],
+      archivedItems: [], showArchived: false,
+      syncConflicts: [], reviewedConflicts: [],
+      outbox: [],
+      updatedAt: null,
+      revision: 0, nextSequence: 1, installId: randomToken(), seeded: false
     };
 
     const $ = (selector) => document.querySelector(selector);
+    const guideView = $("#guideView");
+    const browseView = $("#browseView");
+    const bagSection = $("#bagSection");
     const questionText = $("#questionText");
     const questionHint = $("#questionHint");
     const progressText = $("#progressText");
@@ -324,11 +462,276 @@
     const goBagBtn = $("#goBagBtn");
     const redoBtn = $("#redoBtn");
     const bagPanel = $("#bagPanel");
+    const STORAGE_KEY = "my-future-four-bags-v1";
+    const SYNC_ENDPOINT = "http://127.0.0.1:8765";
+    const CLOUD_FRESHNESS_MS = 90000; // Normal 30-second rounds plus slow Feishu responses.
+    const localSync = { online: false, connectionStatus: "", lastError: "", lastSuccessAt: "", pendingServer: null, refreshing:false, requiredPullGeneration:0, lastPullAt:'' };
+    let syncPushTimer = null;
+    let syncInFlight = false;
+    let localSaveError = "";
+    let loadError = false;
+    let storageAvailable = (() => {
+      try {
+        const testKey = "__my_future_storage_test__";
+        localStorage.setItem(testKey, "1");
+        localStorage.removeItem(testKey);
+        return true;
+      } catch (error) {
+        return false;
+      }
+    })();
+
+    function nowIso() {
+      return new Date().toISOString();
+    }
+
+    function randomToken() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    function makeBlockId() {
+      return `block-${randomToken()}`;
+    }
+
+    function makeOperationId() {
+      return `op-${randomToken()}`;
+    }
+
+    function normalizeOperation(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      if (raw.operation_id && raw.operation_type && raw.local_id && raw.table) return raw;
+      const legacyType = raw.type === "delete" ? "archive" : "upsert";
+      const item = raw.item && typeof raw.item === "object" ? raw.item : {};
+      const localId = raw.local_id || raw.id || item.id || `legacy-${Date.now()}`;
+      const createdAt = raw.created_at || raw.at || nowIso();
+      const payload = raw.payload || (legacyType === "archive" ? { status: "已归档" } : { ...item, bag: raw.bag });
+      return {
+        operation_id: raw.operation_id || `legacy-${localId}-${createdAt}`,
+        operation_type: raw.operation_type || legacyType,
+        local_id: String(localId),
+        table: raw.table || "todo_事项",
+        payload,
+        created_at: createdAt,
+        retry_count: Number(raw.retry_count || 0),
+        status: raw.status || "pending",
+        last_error: raw.last_error || ""
+      };
+    }
+
+    function normalizeItems() {
+      Object.entries(state.items).forEach(([bag, list]) => {
+        if (!Array.isArray(list)) return;
+        list.forEach((item) => {
+          if (bag === "project" && !Array.isArray(item.blocks)) item.blocks = [];
+          if (Array.isArray(item.blocks)) {
+            item.blocks.forEach((block) => {
+              if (!block.id) block.id = makeBlockId();
+            });
+          }
+        });
+      });
+    }
+
+    function loadSavedState() {
+      if (!storageAvailable) return;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        LocalData.validate(saved);
+        for (const key of ["revision", "nextSequence", "installId", "seeded", "lastPullAt", "archivedItems", "syncConflicts", "reviewedConflicts"]) {
+          if (saved[key] !== undefined) state[key] = saved[key];
+        }
+        if (saved && saved.items && typeof saved.items === "object") {
+          Object.keys(state.items).forEach((key) => {
+            if (Array.isArray(saved.items[key])) state.items[key] = saved.items[key];
+          });
+        }
+        if (Array.isArray(saved.outbox)) {
+          state.outbox = saved.outbox.map(normalizeOperation).filter(Boolean);
+        }
+        if (saved.updatedAt) state.updatedAt = saved.updatedAt;
+        normalizeItems();
+      } catch (error) {
+        loadError = true;
+        localSaveError = "本地数据无法读取，已停止写入以保护原数据。请导出备份后处理。";
+      }
+    }
+
+    function durableState() {
+      return Object.fromEntries(["items", "archivedItems", "syncConflicts", "reviewedConflicts", "outbox", "updatedAt", "revision", "nextSequence", "installId", "seeded", "lastPullAt"]
+        .map(key => [key, state[key]]));
+    }
+
+    async function commitLocal(mutate, notify = true) {
+      const save = () => {
+      try {
+        if (!storageAvailable || loadError) throw new Error(localSaveError || "无法保存到本地；本次操作未提交，请保留输入并检查浏览器存储。");
+        const next = LocalData.commit(durableState(), mutate, localStorage, STORAGE_KEY);
+        Object.assign(state, next);
+        localSaveError = "";
+        updateSaveState();
+        if (notify) scheduleSyncPush();
+        return true;
+      } catch (error) {
+        localSaveError = error.message || "本地保存失败，本次操作未提交。";
+        updateSaveState();
+        return false;
+      }
+      };
+      // Web Locks serialize same-origin tabs; revision checking rejects stale views.
+      try {
+        if (navigator.locks) return await navigator.locks.request(STORAGE_KEY, save);
+        return save();
+      } catch (error) {
+        localSaveError = "无法获取本地保存锁，请保留输入并刷新后重试。";
+        updateSaveState();
+        return false;
+      }
+    }
+
+    function updateSaveState() {
+      const el = $("#saveState");
+      if (!el) return;
+      if (localSaveError || !storageAvailable) {
+        el.textContent = "未保存 · 请保留输入";
+        $("#syncDetail").textContent = localSaveError || "当前浏览器无法使用本地存储。";
+        el.classList.add("warn");
+        el.title = localSaveError || "当前环境无法访问本地存储。";
+        return;
+      }
+      const pending=state.outbox.length;
+      const unreviewed=state.syncConflicts.filter(op=>!state.reviewedConflicts.includes(op.operation_id));
+      const fresh=localSync.lastPullAt && Date.now()-Date.parse(localSync.lastPullAt)<CLOUD_FRESHNESS_MS;
+      if (!localSync.online || localSync.connectionStatus!=='connected') el.textContent=pending?`待上传 ${pending} · 飞书未连接`:'飞书未连接 · 显示缓存';
+      else if (pending) el.textContent=`已暂存 · 待飞书确认 ${pending}`;
+      else if (localSync.refreshing || !fresh) el.textContent='正在刷新飞书…';
+      else if (unreviewed.length) el.textContent='飞书已更新 · 有未提交副本';
+      else el.textContent='已与飞书同步';
+      el.classList.toggle('warn',!!pending || !!localSync.lastError || !localSync.online || !!unreviewed.length);
+      const detail=localSync.lastError ? `同步受阻：${localSync.lastError}。未上传输入已保留，可重试。`
+        : !localSync.online ? '尚未连接本机同步服务；这些输入没有上传到飞书。'
+        : localSync.refreshing ? '正在重新读取飞书，旧缓存暂供查看；不会把缓存整批写回。'
+        : '飞书为主；新输入自动上传，约每 30 秒自动同步，飞书较慢时稍后再确认；回来时主动刷新。';
+      $('#syncDetail').textContent=`${detail}${localSync.lastPullAt?` 最近读取飞书：${new Date(localSync.lastPullAt).toLocaleTimeString()}`:''}${localSync.nextAttemptAt?` 下次重试：${new Date(localSync.nextAttemptAt).toLocaleTimeString()}`:''}`;
+      el.title=pending?'尚未获得飞书同步确认，暂存在当前浏览器。':'只有重新读取到飞书结果，才显示已与飞书同步。';
+      $('#conflictNotice').hidden=!unreviewed.length;
+      $('#conflictSummary').textContent=`${unreviewed.length} 条本地修改没有覆盖飞书（查看副本）`;
+      $('#conflictCopies').textContent=unreviewed.map(op=>{
+        const p=op.payload||{};
+        return [p.title||p.content||'条目修改',p.note,p.why,p.nextAction,p.status,op.last_error].filter(Boolean).join('\n');
+      }).join('\n\n');
+    }
+
+    function allowCloudEdit(item) {
+      if (!item.remoteVersion) return true;
+      if (localSync.online && !localSync.refreshing && localSync.lastPullAt && Date.now()-Date.parse(localSync.lastPullAt)<CLOUD_FRESHNESS_MS) return true;
+      requestCloudRefresh();
+      $('#syncDetail').textContent='正在读取飞书最新内容，请稍后再编辑这条已同步内容；尚未上传的新输入不受影响。';
+      return false;
+    }
+
+    function scheduleSyncPush() {
+      clearTimeout(syncPushTimer);
+      syncPushTimer = setTimeout(pushOutboxToSync, 250);
+    }
+
+    async function applySyncResponse(data) {
+      if (!data || !data.ok) return;
+      localSync.online = true;
+      const status = data.status || {};
+      localSync.connectionStatus = status.connection_status || "";
+      localSync.lastError = status.last_error || "";
+      localSync.lastSuccessAt = status.last_success_at || "";
+      localSync.currentOperation = status.current_operation || "";
+      localSync.lastFailureAt = status.last_failure_at || "";
+      localSync.nextAttemptAt = status.next_attempt_at || "";
+      if (data.remote_snapshot) {
+        if (localSync.lastPullAt && data.remote_snapshot.pulled_at && Date.parse(data.remote_snapshot.pulled_at)<Date.parse(localSync.lastPullAt)) {
+          updateSaveState(); return; // A late cached response must not roll back a newer Feishu read.
+        }
+        localSync.lastPullAt=data.remote_snapshot.pulled_at || '';
+        if ((data.remote_snapshot.pull_generation || 0)>=localSync.requiredPullGeneration && localSync.lastPullAt) localSync.refreshing=false;
+        const merged = LocalData.merge(durableState(), data.remote_snapshot);
+        if (JSON.stringify(merged.items) !== JSON.stringify(state.items) ||
+            JSON.stringify(merged.archivedItems || []) !== JSON.stringify(state.archivedItems) ||
+            JSON.stringify(merged.syncConflicts || []) !== JSON.stringify(state.syncConflicts) ||
+            merged.outbox.length !== state.outbox.length || !state.seeded) {
+          if (await commitLocal(draft => Object.assign(draft, LocalData.merge(draft, data.remote_snapshot)), false)) {
+            renderTabs();
+            renderItems();
+          }
+        }
+      }
+      updateSaveState();
+    }
+
+    async function syncRequest(path, body) {
+      const response = await fetch(`${SYNC_ENDPOINT}${path}`, {
+        method: body ? "POST" : "GET",
+        headers: body ? { "Content-Type": "application/json" } : {},
+        body: body ? JSON.stringify(body) : undefined,
+        signal: AbortSignal.timeout(8000)
+      });
+      if (!response.ok) throw new Error("本机同步服务暂不可用");
+      return response.json();
+    }
+
+    async function pushOutboxToSync() {
+      if (!storageAvailable || loadError || syncInFlight) return;
+      syncInFlight = true;
+      try {
+        // Serialize requests: older snapshots can never overtake newer ones.
+        const data = await syncRequest("/api/queue", durableState());
+        await applySyncResponse(data);
+      } catch (error) {
+        localSync.online = false;
+        localSync.connectionStatus = "";
+        updateSaveState();
+      } finally {
+        syncInFlight = false;
+      }
+    }
+
+    function fetchSyncStatus() { return pushOutboxToSync(); }
+
+    async function requestCloudRefresh() {
+      localSync.refreshing=true; updateSaveState();
+      try {
+        const data=await syncRequest('/api/sync',{});
+        localSync.requiredPullGeneration=Math.max(localSync.requiredPullGeneration,data.requested_pull_generation||0);
+        await applySyncResponse(data);
+        await pushOutboxToSync();
+      } catch {
+        localSync.online=false; localSync.refreshing=false; updateSaveState();
+      }
+    }
 
     function currentQuestionNumber() {
       if (state.question === "q1") return 1;
       if (state.question === "q2") return 2;
       return 3;
+    }
+
+    function setView(view) {
+      state.view = view;
+      const isGuide = view === "guide";
+      guideView.hidden = !isGuide;
+      browseView.hidden = isGuide;
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.view === view ? "true" : "false");
+      });
+      if (isGuide) {
+        bagSection.hidden = !state.result;
+      } else {
+        bagSection.hidden = false;
+        renderTabs();
+        renderBagPanel();
+      }
+      if (isGuide) renderQuestion();
     }
 
     function renderQuestion() {
@@ -348,6 +751,8 @@
       state.history.push(state.question);
       if (bagInfo[next]) {
         state.result = next;
+        state.activeBag = next;
+        state.placement = "new";
         showResult(next);
         return;
       }
@@ -370,11 +775,14 @@
 
     function goToBag(bagKey) {
       state.activeBag = bagKey;
+      state.placement = "new";
       closeResult();
+      setView("guide");
+      bagSection.hidden = false;
       renderTabs();
       renderBagPanel();
       document.querySelector(`.tab[data-bag="${bagKey}"]`)?.focus();
-      $("#bagSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      bagSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function renderTabs() {
@@ -401,123 +809,17 @@
       const bagKey = state.activeBag;
       const bag = bagInfo[bagKey];
       const items = state.items[bagKey];
+      const hasItems = items.length > 0;
+      if (!hasItems) state.placement = "new";
 
-      let form = "";
-      if (bagKey === "next") {
-        form = `
-          <form id="itemForm">
-            <div>
-              <div class="field">
-                <label class="form-label" for="title">动作</label>
-                <input id="title" type="text" placeholder="例如：回家记得用音响" required>
-              </div>
-              <div class="row-2">
-                <div class="field">
-                  <label class="form-label" for="importance">重要性</label>
-                  <select id="importance">
-                    <option value="高">高</option>
-                    <option value="中" selected>中</option>
-                    <option value="低">低</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label class="form-label" for="note">备注</label>
-                  <input id="note" type="text" placeholder="可空">
-                </div>
-              </div>
-              <button class="primary-btn" type="submit">保存下一步</button>
-            </div>
-            <div>
-              <p class="bag-desc">一次动作，只有一个动作；如果它需要多步，就放回“项目 / 计划”。</p>
-            </div>
-          </form>`;
-      } else if (bagKey === "project") {
-        form = `
-          <form id="itemForm">
-            <div>
-              <div class="field">
-                <label class="form-label" for="title">标题</label>
-                <input id="title" type="text" placeholder="例如：回杭州 / 找工作" required>
-              </div>
-              <div class="row-2">
-                <div class="field">
-                  <label class="form-label" for="kind">是项目还是计划</label>
-                  <select id="kind">
-                    <option value="项目">项目（要达成的结果）</option>
-                    <option value="计划">计划（未来会发生的安排）</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label class="form-label" for="status">状态</label>
-                  <select id="status">
-                    <option value="推进中">推进中</option>
-                    <option value="等日期">等日期</option>
-                  </select>
-                </div>
-              </div>
-              <div class="field">
-                <label class="form-label" for="nextAction">下一步（不清晰可以先空着）</label>
-                <input id="nextAction" type="text" placeholder="例如：查杭州租车 / 投一份简历">
-              </div>
-              <div class="field">
-                <label class="form-label" for="blockText">里面有哪些小块</label>
-                <div class="mini-row">
-                  <input id="blockText" type="text" placeholder="例如：装监控卡">
-                  <select id="blockOrder" aria-label="小块顺序">
-                    <option value="unordered">无序</option>
-                    <option value="ordered">有序</option>
-                  </select>
-                  <button class="secondary-btn" id="addBlockBtn" type="button">加一块</button>
-                </div>
-                <ul class="pending-blocks" id="pendingBlocks"></ul>
-              </div>
-              <button class="primary-btn" type="submit">保存项目 / 计划</button>
-            </div>
-            <div>
-              <p class="bag-desc">项目 / 计划共用一个袋子。项目有“下一步”，计划可以只有“到时候”的清单；状态随时改。</p>
-            </div>
-          </form>`;
-      } else if (bagKey === "wish") {
-        form = `
-          <form id="itemForm">
-            <div>
-              <div class="field">
-                <label class="form-label" for="title">愿望</label>
-                <input id="title" type="text" placeholder="例如：去哈巴雪山" required>
-              </div>
-              <div class="field">
-                <label class="form-label" for="why">主旨 / 为什么</label>
-                <textarea id="why" placeholder="如果这辈子没做，为什么会在意？它属于哪个更大的主题？"></textarea>
-              </div>
-              <div class="field">
-                <label class="form-label" for="note">具体画面</label>
-                <input id="note" type="text" placeholder="可空">
-              </div>
-              <button class="primary-btn" type="submit">保存愿望</button>
-            </div>
-            <div>
-              <p class="bag-desc">愿望是大的、具体的、有主旨的，不是随手记的小事；它可以一直待在这里，不欠你。</p>
-            </div>
-          </form>`;
-      } else {
-        form = `
-          <form id="itemForm">
-            <div>
-              <div class="field">
-                <label class="form-label" for="title">Maybe</label>
-                <input id="title" type="text" placeholder="例如：试试某家店 / 买蛋白粉" required>
-              </div>
-              <div class="field">
-                <label class="form-label" for="note">备注</label>
-                <input id="note" type="text" placeholder="可空">
-              </div>
-              <button class="primary-btn" type="submit">保存 Maybe</button>
-            </div>
-            <div>
-              <p class="bag-desc">小的、精确的、不太所谓的事。用英文 Maybe，提醒自己它不需要被当成承诺。</p>
-            </div>
-          </form>`;
-      }
+      const placementBar = hasItems ? `
+        <div class="placement-bar">
+          <span class="placement-label">怎么放</span>
+          <button class="seg-btn ${state.placement === "new" ? "active" : ""}" type="button" data-placement="new">新建一条</button>
+          <button class="seg-btn ${state.placement === "append" ? "active" : ""}" type="button" data-placement="append">接到已有条目后面</button>
+        </div>` : "";
+
+      const form = state.placement === "append" ? appendFormHtml(bagKey) : newFormHtml(bagKey);
 
       bagPanel.innerHTML = `
         <div class="bag-head">
@@ -528,123 +830,346 @@
           <span class="bag-chip ${bag.chipClass}">${escapeHtml(bag.chip)}</span>
         </div>
         <div class="workspace">
-          <div>${form}</div>
-          <div>
-            <div class="form-label">已经放进来的</div>
+          <section class="entry-section" id="entrySection" aria-labelledby="entryHeading">
+            <div class="entry-head"><div><p class="section-eyebrow">快速输入</p><h3 id="entryHeading">${state.placement==='append'?'补充已有内容':bag.formTitle}</h3></div><a class="section-jump" href="#collectionSection">查看已有内容 ↓</a></div>
+            ${placementBar}
+            ${form}
+          </section>
+          <section class="collection-section" id="collectionSection" aria-labelledby="collectionHeading">
+            <div class="collection-head">
+              <div><p class="section-eyebrow">${escapeHtml(bag.name)}</p><h3><span id="collectionHeading">已有内容</span> <span class="pill" id="collectionCount">${items.length} 条</span></h3><p>全部条目在下方展开，向下滚动继续查看。</p></div>
+              <div class="list-toolbar"><a class="section-jump" href="#entrySection">回到输入 ↑</a><button class="seg-btn" id="archiveToggle" type="button" aria-pressed="${state.showArchived}">${state.showArchived?'返回当前条目':`已归档（${state.archivedItems.filter(item=>item.bag===bagKey).length}）`}</button></div>
+            </div>
             <div class="list" id="itemList"></div>
-          </div>
+          </section>
         </div>`;
 
-      // The form markup above contains a nested workspace; restore single-column measure
-      bagPanel.querySelectorAll(".workspace").forEach((el) => {
-        if (el.closest("form")) return;
-        el.style.marginTop = "0";
+      bagPanel.querySelectorAll("[data-placement]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.placement = btn.dataset.placement;
+          renderBagPanel();
+        });
       });
 
+      $('#archiveToggle').addEventListener('click',()=>{state.showArchived=!state.showArchived;renderBagPanel();});
       renderItems();
       bindForm(bagKey);
     }
 
-    function renderItems() {
-      const list = $("#itemList");
-      if (!list) return;
-      const items = state.items[state.activeBag];
-      if (!items.length) {
-        list.innerHTML = `<div class="empty">这个袋子还是空的。填一条试试。</div>`;
-        return;
-      }
-      list.innerHTML = items.map((item) => itemHtml(item, state.activeBag)).join("");
-      list.querySelectorAll("[data-delete]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.delete;
-          state.items[state.activeBag] = state.items[state.activeBag].filter((item) => item.id !== id);
-          renderTabs();
-          renderItems();
-        });
-      });
-    }
-
-    function itemHtml(item, bagKey) {
-      const deleteButton = `<button class="delete-btn" type="button" data-delete="${item.id}" aria-label="删除">删除</button>`;
+    function newFormHtml(bagKey) {
       if (bagKey === "next") {
         return `
-          <article class="item">
-            <div class="item-top"><h3 class="item-title">${escapeHtml(item.title)}</h3>${deleteButton}</div>
-            <div class="item-meta"><span class="pill ${item.importance === "高" ? "high" : item.importance === "中" ? "mid" : "low"}">重要性：${escapeHtml(item.importance)}</span></div>
-            ${item.note ? `<p class="item-note">${escapeHtml(item.note)}</p>` : ""}
-          </article>`;
+          <form id="itemForm">
+            <div class="field">
+              <label class="form-label" for="title">动作</label>
+              <input id="title" type="text" placeholder="例如：回家记得用音响" required>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label class="form-label" for="importance">重要性</label>
+                <select id="importance">
+                  <option value="高">高</option>
+                  <option value="中" selected>中</option>
+                  <option value="低">低</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="form-label" for="note">备注</label>
+                <input id="note" type="text" placeholder="可空">
+              </div>
+            </div>
+            <div class="field"><label class="form-label" for="nextStatus">状态</label><select id="nextStatus"><option>待做</option><option>推进中</option><option>已完成</option></select></div>
+            <button class="primary-btn" type="submit">保存下一步</button>
+          </form>`;
       }
       if (bagKey === "project") {
-        const ordered = item.blocks.filter((block) => block.ordered);
-        const unordered = item.blocks.filter((block) => !block.ordered);
-        const blocksHtml = `
-          ${ordered.length ? `<ol class="blocks">${ordered.map((block) => `<li>${escapeHtml(block.text)}</li>`).join("")}</ol>` : ""}
-          ${unordered.length ? `<ul class="blocks block-unordered">${unordered.map((block) => `<li>${escapeHtml(block.text)}</li>`).join("")}</ul>` : ""}`;
         return `
-          <article class="item">
-            <div class="item-top"><h3 class="item-title">${escapeHtml(item.title)}</h3>${deleteButton}</div>
-            <div class="item-meta">
-              <span class="pill">${escapeHtml(item.kind)}</span>
-              <span class="pill">${escapeHtml(item.status)}</span>
+          <form id="itemForm">
+            <div class="field">
+              <label class="form-label" for="title">标题</label>
+              <input id="title" type="text" placeholder="例如：回杭州 / 找工作" required>
             </div>
-            ${item.nextAction ? `<p class="item-note"><strong>下一步：</strong>${escapeHtml(item.nextAction)}</p>` : ""}
-            ${blocksHtml}
-          </article>`;
+            <div class="row-2">
+              <div class="field">
+                <label class="form-label" for="kind">是项目还是计划</label>
+                <select id="kind">
+                  <option value="项目">项目（要达成的结果）</option>
+                  <option value="计划">计划（未来会发生的安排）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="form-label" for="status">状态</label>
+                <select id="status">
+                  <option value="待启动">待启动</option>
+                  <option value="推进中" selected>推进中</option>
+                  <option value="等日期">等日期</option>
+                  <option value="暂停">暂停</option>
+                  <option value="已完成">已完成</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="form-label" for="nextAction">下一步（不清晰可以先空着）</label>
+              <input id="nextAction" type="text" placeholder="例如：查杭州租车 / 投一份简历">
+            </div>
+            <div class="field">
+              <label class="form-label" for="blockText">里面有哪些小块</label>
+              <div class="mini-row">
+                <input id="blockText" type="text" placeholder="例如：装监控卡">
+                <select id="blockOrder" aria-label="小块顺序">
+                  <option value="unordered">无序</option>
+                  <option value="ordered">有序</option>
+                </select>
+                <button class="secondary-btn" id="addBlockBtn" type="button">加一块</button>
+              </div>
+              <ul class="pending-blocks" id="pendingBlocks"></ul>
+            </div>
+            <button class="primary-btn" type="submit">保存项目 / 计划</button>
+          </form>`;
       }
       if (bagKey === "wish") {
         return `
-          <article class="item">
-            <div class="item-top"><h3 class="item-title">${escapeHtml(item.title)}</h3>${deleteButton}</div>
-            ${item.why ? `<p class="item-note"><strong>为什么：</strong>${escapeHtml(item.why)}</p>` : ""}
-            ${item.note ? `<p class="item-note">${escapeHtml(item.note)}</p>` : ""}
-          </article>`;
+          <form id="itemForm">
+            <div class="field">
+              <label class="form-label" for="title">愿望</label>
+              <input id="title" type="text" placeholder="例如：去哈巴雪山" required>
+            </div>
+            <div class="field">
+              <label class="form-label" for="why">主旨 / 为什么</label>
+              <textarea id="why" placeholder="如果这辈子没做，为什么会在意？它属于哪个更大的主题？"></textarea>
+            </div>
+            <div class="field">
+              <label class="form-label" for="note">具体画面</label>
+              <input id="note" type="text" placeholder="可空">
+            </div>
+            <button class="primary-btn" type="submit">保存愿望</button>
+          </form>`;
       }
       return `
-        <article class="item">
-          <div class="item-top"><h3 class="item-title">${escapeHtml(item.title)}</h3>${deleteButton}</div>
-          ${item.note ? `<p class="item-note">${escapeHtml(item.note)}</p>` : ""}
-        </article>`;
+        <form id="itemForm">
+          <div class="field">
+            <label class="form-label" for="title">Maybe</label>
+            <input id="title" type="text" placeholder="例如：试试某家店 / 买蛋白粉" required>
+          </div>
+          <div class="field">
+            <label class="form-label" for="note">备注</label>
+            <input id="note" type="text" placeholder="可空">
+          </div>
+          <button class="primary-btn" type="submit">保存 Maybe</button>
+        </form>`;
+    }
+
+    function appendFormHtml(bagKey) {
+      const items = state.items[bagKey];
+      const options = items.map((item) => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.title)}</option>`).join("");
+      if (bagKey === "project") {
+        return `
+          <form id="appendForm">
+            <p class="append-hint">把新想到的内容接在已有项目或计划后面，作为它的一个小块。</p>
+            <div class="field">
+              <label class="form-label" for="appendTarget">接到哪一条后面</label>
+              <select id="appendTarget">${options}</select>
+            </div>
+            <div class="field">
+              <label class="form-label" for="appendText">追加内容</label>
+              <div class="mini-row">
+                <input id="appendText" type="text" placeholder="例如：带充电器" required>
+                <select id="appendOrder" aria-label="追加小块的顺序">
+                  <option value="unordered">无序</option>
+                  <option value="ordered">有序</option>
+                </select>
+              </div>
+            </div>
+            <button class="primary-btn" type="submit">追加到这条</button>
+          </form>`;
+      }
+      return `
+        <form id="appendForm">
+          <p class="append-hint">把新想到的内容接在已有条目后面，补充到它的备注里。</p>
+          <div class="field">
+            <label class="form-label" for="appendTarget">接到哪一条后面</label>
+            <select id="appendTarget">${options}</select>
+          </div>
+          <div class="field">
+            <label class="form-label" for="appendText">补充内容</label>
+            <textarea id="appendText" placeholder="写一句补充..." required></textarea>
+          </div>
+          <button class="primary-btn" type="submit">追加到这条</button>
+        </form>`;
+    }
+
+    function renderItems() {
+      const list=$('#itemList'); if (!list) return;
+      const bag=state.activeBag;
+      const items=state.showArchived ? state.archivedItems.filter(item=>item.bag===bag) : state.items[bag];
+      const collectionHeading=$('#collectionHeading');
+      if (collectionHeading) collectionHeading.textContent=state.showArchived?'已归档内容':'已有内容';
+      const collectionCount=$('#collectionCount');
+      if (collectionCount) collectionCount.textContent=`${items.length} 条`;
+      const archiveToggle=$('#archiveToggle');
+      if (archiveToggle) {
+        archiveToggle.textContent=state.showArchived?'返回当前条目':`已归档（${state.archivedItems.filter(item=>item.bag===bag).length}）`;
+        archiveToggle.setAttribute('aria-pressed',String(state.showArchived));
+      }
+      list.innerHTML=items.length ? items.map(item=>itemHtml(item,bag,state.showArchived)).join('')
+        : `<div class="empty">${state.showArchived?'这个袋子没有归档条目。':'这个袋子还是空的。填一条试试。'}</div>`;
+      list.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
+        const {action,id}=button.dataset;
+        if (action==='edit' || action==='move') openEditor(id,action==='move');
+        else runItemAction(action,id);
+      }));
+      list.querySelectorAll('[data-item-status]').forEach(select=>select.addEventListener('change',async()=>{
+        const original=LocalData.locate(durableState(),select.dataset.itemStatus).item;
+        if (!allowCloudEdit(original)) {renderItems();return;}
+        const status=select.value;
+        const ok=await commitLocal((draft,enqueue)=>LocalData.updateItem(draft,enqueue,select.dataset.itemStatus,{status}));
+        if (!ok) select.value=LocalData.locate(durableState(),select.dataset.itemStatus).item.status || LocalData.defaultStatus(bag);
+        renderItems();
+      }));
+      list.querySelectorAll('[data-block-id]').forEach(input=>input.addEventListener('change',async()=>{
+        if (!allowCloudEdit(LocalData.locate(durableState(),input.dataset.itemId).item)) {renderItems();return;}
+        const done=input.checked;
+        await commitLocal((draft,enqueue)=>LocalData.updateBlock(draft,enqueue,input.dataset.itemId,input.dataset.blockId,{done}));
+        renderItems();
+      }));
+    }
+
+    function itemHtml(item,bag,archived=false) {
+      const id=escapeHtml(item.id), done=item.status==='已完成';
+      const action=(key,label)=>`<button class="secondary-btn" type="button" data-action="${key}" data-id="${id}">${label}</button>`;
+      const blocks=item.blocks||[];
+      const blockHtml=ordered=>{
+        const subset=blocks.filter(block=>!!block.ordered===ordered);
+        if (!subset.length) return '';
+        const tag=ordered?'ol':'ul';
+        return `<${tag} class="blocks">${subset.map(block=>`<li><label class="block-check ${block.done?'done':''}"><input type="checkbox" data-item-id="${id}" data-block-id="${escapeHtml(block.id)}" ${block.done?'checked':''} ${archived?'disabled':''}><span>${escapeHtml(block.text)}</span></label></li>`).join('')}</${tag}>`;
+      };
+      const progress=!archived && LocalData.STATUS[bag].length
+        ? `<label class="form-label">状态 <select data-item-status="${id}" aria-label="${escapeHtml(item.title)}的状态">${statusOptionsHtml(bag,item.status || LocalData.defaultStatus(bag))}</select></label>`
+        : (done?'<span class="pill">已完成</span>':'');
+      return `<article class="item ${done?'done':''}">
+        <div class="item-top"><h3 class="item-title">${escapeHtml(item.title)}</h3>${archived?'<span class="pill">已归档</span>':''}</div>
+        <div class="item-meta">${bag==='next'?`<span class="pill">重要性：${escapeHtml(item.importance||'中')}</span>`:''}${bag==='project'?`<span class="pill">${escapeHtml(item.kind||'项目')}</span>`:''}${progress}</div>
+        ${item.why?`<p class="item-note"><strong>为什么：</strong>${escapeHtml(item.why)}</p>`:''}
+        ${item.nextAction?`<p class="item-note"><strong>下一步提示：</strong>${escapeHtml(item.nextAction)}</p>`:''}
+        ${item.note?`<p class="item-note">${escapeHtml(item.note)}</p>`:''}
+        ${blocks.length?`${bag!=='project'?'<p class="append-hint">随条目保留的小块</p>':''}${blockHtml(true)}${blockHtml(false)}`:''}
+        <div class="item-actions">${archived?action('restore','恢复'):action('edit','编辑')+action('move','移动')+action('complete',done?'重新打开':'完成')+action('archive','归档')}</div>
+      </article>`;
+    }
+
+    function bindBlockEnter(input, add) {
+      input.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+        event.preventDefault();
+        add();
+      });
     }
 
     function bindForm(bagKey) {
       const form = $("#itemForm");
-      if (!form) return;
-      if (bagKey === "project") {
-        renderPendingBlocks();
-        $("#addBlockBtn").addEventListener("click", () => {
-          const text = $("#blockText").value.trim();
-          if (!text) return;
-          state.pendingBlocks.push({ text, ordered: $("#blockOrder").value === "ordered" });
-          $("#blockText").value = "";
+      if (form) {
+        if (bagKey === "project") {
           renderPendingBlocks();
-          $("#blockText").focus();
+          const addPendingBlock = () => {
+            const text = $("#blockText").value.trim();
+            if (!text) return;
+            state.pendingBlocks.push({ id: makeBlockId(), text, ordered: $("#blockOrder").value === "ordered" });
+            $("#blockText").value = "";
+            renderPendingBlocks();
+            $("#blockText").focus();
+          };
+          $("#addBlockBtn").addEventListener("click", addPendingBlock);
+          bindBlockEnter($("#blockText"), addPendingBlock);
+        }
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const id = `${bagKey}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+          const item = { id, title: $("#title").value.trim() };
+          if (!item.title) return;
+          if (bagKey === "next") {
+            item.importance = $("#importance").value;
+            item.status = $("#nextStatus").value || '待做';
+            item.note = $("#note").value.trim();
+          } else if (bagKey === "project") {
+            item.kind = $("#kind").value;
+            item.status = $("#status").value;
+            item.nextAction = $("#nextAction").value.trim();
+            item.blocks = [...state.pendingBlocks];
+            const unadded=$('#blockText').value.trim();
+            if (unadded) item.blocks.push({id:makeBlockId(),text:unadded,ordered:$('#blockOrder').value==='ordered',done:false});
+          } else if (bagKey === "wish") {
+            item.why = $("#why").value.trim();
+            item.note = $("#note").value.trim();
+          } else {
+            item.note = $("#note").value.trim();
+          }
+          item.updatedAt = nowIso();
+          item.history = [{at:item.updatedAt,action:'新建'}];
+          if (!await commitLocal((draft, enqueue) => {
+            draft.items[bagKey].push(item);
+            enqueue({
+              operation_type: "upsert",
+              table: "todo_事项",
+              local_id: item.id,
+              payload: { ...item, bag: bagKey }
+            });
+            if (bagKey === "project" && Array.isArray(item.blocks)) {
+              let orderedIndex = 0;
+              item.blocks.forEach((block, index) => {
+                if (!block.id) block.id = makeBlockId();
+                if (block.ordered) orderedIndex += 1;
+                enqueue({
+                  operation_type: "upsert_block",
+                  table: "todo_小块",
+                  local_id: block.id,
+                  payload: {
+                    parent_local_id: item.id,
+                    content: block.text,
+                    ordered: !!block.ordered,
+                    sort: block.ordered ? orderedIndex : 0,
+                    done: false
+                  }
+                });
+              });
+            }
+          })) return;
+          state.pendingBlocks = [];
+          renderTabs();
+          renderBagPanel();
+          $("#title")?.focus();
         });
       }
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const id = `${bagKey}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-        const item = { id, title: $("#title").value.trim() };
-        if (!item.title) return;
-        if (bagKey === "next") {
-          item.importance = $("#importance").value;
-          item.note = $("#note").value.trim();
-        } else if (bagKey === "project") {
-          item.kind = $("#kind").value;
-          item.status = $("#status").value;
-          item.nextAction = $("#nextAction").value.trim();
-          item.blocks = [...state.pendingBlocks];
-        } else if (bagKey === "wish") {
-          item.why = $("#why").value.trim();
-          item.note = $("#note").value.trim();
-        } else {
-          item.note = $("#note").value.trim();
-        }
-        state.items[bagKey].push(item);
-        state.pendingBlocks = [];
-        renderTabs();
-        renderBagPanel();
-        $("#title")?.focus();
-      });
+
+      const appendForm = $("#appendForm");
+      if (appendForm) {
+        appendForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const targetId = $("#appendTarget").value;
+          const text = $("#appendText").value.trim();
+          if (!targetId || !text) return;
+          if (!state.items[bagKey].some(item => item.id === targetId)) return;
+          if (!allowCloudEdit(LocalData.locate(durableState(),targetId).item)) return;
+          if (!await commitLocal((draft, enqueue) => {
+            const target = draft.items[bagKey].find(item => item.id === targetId);
+            if (bagKey === "project") {
+              LocalData.addBlock(draft,enqueue,target.id,{id:makeBlockId(),text,ordered:$('#appendOrder').value==='ordered',done:false});
+            } else {
+              target.note = target.note ? `${target.note}\n${text}` : text;
+              target.updatedAt = nowIso();
+              enqueue({
+                operation_type: "upsert",
+                table: "todo_事项",
+                local_id: target.id,
+                payload: { ...target, bag: bagKey }
+              });
+            }
+          })) return;
+          state.placement = "append";
+          renderBagPanel();
+          $("#appendText")?.focus();
+        });
+      }
     }
 
     function renderPendingBlocks() {
@@ -667,6 +1192,174 @@
       });
     }
 
+    let editingId = null;
+    let editingBase = null;
+    let editorBlocks = [];
+    let importPreview = [];
+
+    function statusOptionsHtml(bag, value) {
+      return LocalData.STATUS[bag].map(status=>`<option value="${status}" ${status===value?'selected':''}>${status}</option>`).join('');
+    }
+
+    function openEditor(id, focusMove = false) {
+      const {item,bag,archived} = LocalData.locate(durableState(),id);
+      if (archived || !allowCloudEdit(item)) return;
+      editingId=id; editingBase=JSON.stringify(item);
+      editorBlocks=JSON.parse(JSON.stringify(item.blocks||[]));
+      $('#editNewBlock').value='';
+      $('#editTitle').value=item.title;
+      $('#editBag').value=bag;
+      $('#editNote').value=item.note || '';
+      $('#editWhy').value=item.why || '';
+      $('#editNext').value=item.nextAction || '';
+      $('#editKind').value=item.kind || '项目';
+      $('#editImportance').value=item.importance || '中';
+      $('#editorError').textContent='';
+      $('#preserveBlocks').checked=false;
+      renderEditorBlocks();
+      const labels={title:'标题',note:'备注',why:'主旨',nextAction:'下一步提示',kind:'类型',importance:'重要性',status:'状态',text:'小块文字',done:'小块完成'};
+      $('#editHistory').textContent=(item.history||[]).map(entry=>`${new Date(entry.at).toLocaleString()} · ${entry.action}${entry.from ? ` · ${bagInfo[entry.from]?.name || entry.from} → ${bagInfo[entry.to]?.name || entry.to}`:''}${Object.entries(entry.changes||{}).map(([key,value])=>` · ${labels[key]||key}：${String(value.before)} → ${String(value.after)}`).join('')}`).join('\n') || '暂无本地操作历史';
+      updateEditorDestination(item.status);
+      $('#editDialog').showModal();
+      $(focusMove?'#editBag':'#editTitle').focus();
+    }
+
+    function collectEditorBlocks() {
+      $('#editBlocks').querySelectorAll('[data-edit-block]').forEach(input=>{
+        const block=editorBlocks.find(block=>block.id===input.dataset.editBlock);
+        if (block) block.text=input.value.trim();
+      });
+    }
+    function renderEditorBlocks() {
+      $('#editBlocks').innerHTML=editorBlocks.map((block,index)=>`<label class="form-label">小块 ${index+1}<input type="text" data-edit-block="${escapeHtml(block.id)}" value="${escapeHtml(block.text)}" required></label>`).join('');
+    }
+    function stageEditorBlock() {
+      const text=$('#editNewBlock').value.trim(); if (!text) return;
+      collectEditorBlocks();
+      editorBlocks.push({id:makeBlockId(),text,ordered:$('#editBlockOrder').value==='ordered',done:false});
+      $('#editNewBlock').value=''; renderEditorBlocks();
+      updateEditorDestination($('#editStatus').value);
+      $('#editNewBlock').focus();
+    }
+    $('#editAddBlockBtn').addEventListener('click',stageEditorBlock);
+    bindBlockEnter($('#editNewBlock'),stageEditorBlock);
+
+    function updateEditorDestination(preferredStatus) {
+      if (!editingId) return;
+      const {item,bag} = LocalData.locate(durableState(),editingId), target=$('#editBag').value;
+      const moving=target!==bag;
+      const status=LocalData.validStatus(target,preferredStatus) ? preferredStatus
+        : (LocalData.validStatus(target,item.status) ? item.status : LocalData.defaultStatus(target));
+      $('#editStatus').innerHTML=statusOptionsHtml(target,status);
+      $('#editStatusField').hidden=!LocalData.STATUS[target].length;
+      $('#editProjectFields').hidden=target!=='project';
+      $('#editAddBlockSection').hidden=target!=='project' && !editorBlocks.length;
+      $('#editImportanceField').hidden=target!=='next';
+      const count=editorBlocks.length;
+      $('#blockMoveConfirm').hidden=!(moving && count);
+      $('#moveNotice').textContent=moving
+        ? `将移动到「${bagInfo[target].name}」。原 ID、备注、其他字段与历史保留。${count ? `全部 ${count} 个小块会随条目保留，在新袋子仍可查看和勾选；不会自动拆成下一步。`:''}${item.status==='已完成'?'已完成状态保留。':`状态会调整为${status ? `「${status}」`:'不设置进度'}。`}`
+        : '修改会先保存到本地，再按顺序同步。';
+    }
+
+    $('#reviewConflicts').addEventListener('click',async()=>{
+      await commitLocal(draft=>{draft.reviewedConflicts=[...new Set([...(draft.reviewedConflicts||[]),...draft.syncConflicts.map(op=>op.operation_id)])];},false);
+    });
+    $('#editBag').addEventListener('change',()=>{ $('#preserveBlocks').checked=false; updateEditorDestination(); });
+    $('#editCancel').addEventListener('click',()=>$('#editDialog').close());
+    $('#editForm').addEventListener('submit',async event=>{
+      event.preventDefault();
+      const id=editingId, base=editingBase;
+      const {item,bag}=LocalData.locate(durableState(),id), target=$('#editBag').value;
+      if (target!==bag && editorBlocks.length && !$('#preserveBlocks').checked) {
+        $('#editorError').textContent='请确认全部小块将随条目保留。'; return;
+      }
+      const patch={title:$('#editTitle').value.trim(),note:$('#editNote').value.trim(),why:$('#editWhy').value.trim()};
+      if (target==='project' || bag==='project') Object.assign(patch,{kind:$('#editKind').value,nextAction:$('#editNext').value.trim()});
+      if (target==='next' || bag==='next') patch.importance=$('#editImportance').value;
+      if (LocalData.STATUS[target].length) patch.status=$('#editStatus').value;
+      collectEditorBlocks();
+      const blockEdits=JSON.parse(JSON.stringify(editorBlocks));
+      const unadded=$('#editNewBlock').value.trim();
+      if (unadded) blockEdits.push({id:makeBlockId(),text:unadded,ordered:$('#editBlockOrder').value==='ordered',done:false});
+      const preserveBlocks=$('#preserveBlocks').checked;
+      const ok=await commitLocal((draft,enqueue)=>{
+        if (JSON.stringify(LocalData.locate(draft,id).item)!==base) throw new Error('条目已被更新，请重新打开编辑以免覆盖新内容。');
+        if (target!==bag) LocalData.moveItem(draft,enqueue,id,target,{preserveBlocks});
+        LocalData.updateItem(draft,enqueue,id,patch);
+        for (const block of blockEdits) {
+          if ((LocalData.locate(draft,id).item.blocks||[]).some(existing=>existing.id===block.id)) LocalData.updateBlock(draft,enqueue,id,block.id,{text:block.text});
+          else LocalData.addBlock(draft,enqueue,id,block);
+        }
+      });
+      if (!ok) { $('#editorError').textContent=localSaveError; return; }
+      $('#editDialog').close(); state.activeBag=target; state.showArchived=false; renderTabs(); renderBagPanel();
+    });
+
+    async function runItemAction(action,id) {
+      const operations={complete:LocalData.completeItem,archive:LocalData.archiveItem,restore:LocalData.restoreItem};
+      if (!operations[action] || !allowCloudEdit(LocalData.locate(durableState(),id).item)) return;
+      if (await commitLocal((draft,enqueue)=>operations[action](draft,enqueue,id))) { renderTabs(); renderBagPanel(); }
+    }
+
+    function openImport() {
+      importPreview=[]; $('#importInput').value=''; $('#importDefaultBag').value=state.activeBag;
+      $('#importRows').innerHTML=''; $('#importError').textContent=''; $('#importSummary').textContent='预览不会保存或同步任何内容。';
+      $('#confirmImport').disabled=true; $('#importDialog').showModal();
+    }
+    function invalidateImport() {
+      importPreview=[]; $('#importRows').innerHTML=''; $('#confirmImport').disabled=true;
+      $('#importSummary').textContent='内容已改变，请重新预览。'; $('#importError').textContent='';
+    }
+    function renderImportPreview() {
+      $('#importRows').innerHTML=importPreview.map(row=>`<div class="import-row">
+        <label><input type="checkbox" data-import-check="${row.key}" ${row.selected?'checked':''} ${row.sameId?'disabled':''}> ${escapeHtml(row.item.title)}</label>
+        <span class="${row.duplicate?'duplicate-note':''}">${escapeHtml(row.reason)}${row.archived?' · 归档条目':''}</span>
+        <select data-import-bag="${row.key}" aria-label="${escapeHtml(row.item.title)}的袋子">${Object.entries(bagInfo).map(([key,bag])=>`<option value="${key}" ${key===row.bag?'selected':''}>${bag.name}</option>`).join('')}</select>
+        ${row.item.note?`<p class="item-note">备注：${escapeHtml(row.item.note)}</p>`:''}
+        ${row.item.why?`<p class="item-note">主旨：${escapeHtml(row.item.why)}</p>`:''}
+        ${row.item.nextAction?`<p class="item-note">下一步提示：${escapeHtml(row.item.nextAction)}</p>`:''}
+        <small>${row.item.blocks.length} 个小块${row.item.parentLocalId || row.item.parent_local_id?` · 父事项：${escapeHtml(importPreview.find(entry=>entry.item.id===(row.item.parentLocalId||row.item.parent_local_id))?.item.title || '需在本地已存在，导入时会校验')}`:''}${row.item.status ? ` · ${escapeHtml(row.item.status)}`:''}</small>
+        ${row.item.blocks.length?`<details><summary>查看随附小块</summary><ul>${row.item.blocks.map(block=>`<li>${escapeHtml(block.text)}</li>`).join('')}</ul></details>`:''}
+      </div>`).join('');
+      $('#importRows').querySelectorAll('[data-import-check]').forEach(input=>input.addEventListener('change',()=>{importPreview[Number(input.dataset.importCheck)].selected=input.checked;updateImportSummary();}));
+      $('#importRows').querySelectorAll('[data-import-bag]').forEach(select=>select.addEventListener('change',()=>{
+        const row=importPreview[Number(select.dataset.importBag)];row.bag=select.value;
+        if (!row.archived && row.item.status!=='已完成') row.item.status=LocalData.defaultStatus(row.bag);
+        renderImportPreview();
+      }));
+      updateImportSummary();
+    }
+    function updateImportSummary() {
+      const selected=importPreview.filter(row=>row.selected).length;
+      $('#importSummary').textContent=`共 ${importPreview.length} 条，疑似重复 ${importPreview.filter(row=>row.duplicate).length} 条，已选 ${selected} 条。重复项默认跳过；相同 ID 不覆盖，标题重复可自行勾选保留。`;
+      $('#confirmImport').disabled=!selected;
+    }
+    $('#importBtn').addEventListener('click',openImport);
+    $('#importCancel').addEventListener('click',()=>$('#importDialog').close());
+    $('#importInput').addEventListener('input',invalidateImport);
+    $('#importDefaultBag').addEventListener('change',invalidateImport);
+    $('#importFile').addEventListener('change',async event=>{
+      const file=event.target.files?.[0]; if (!file) return;
+      invalidateImport();
+      if (file.size>5*1024*1024) {$('#importError').textContent='每次请选择不超过 5 MB 的文本或 JSON 文件。';event.target.value='';return;}
+      try {$('#importInput').value=await file.text(); invalidateImport();}
+      catch {$('#importError').textContent='无法读取文件，请重新选择或直接粘贴。';}
+      event.target.value='';
+    });
+    $('#previewImport').addEventListener('click',()=>{
+      try { importPreview=LocalData.prepareImport($('#importInput').value,durableState(),$('#importDefaultBag').value); $('#importError').textContent='';renderImportPreview(); }
+      catch (error) {invalidateImport();$('#importError').textContent=error.message;}
+    });
+    $('#confirmImport').addEventListener('click',async()=>{
+      if (!importPreview.some(row=>row.selected)) return;
+      const rows=JSON.parse(JSON.stringify(importPreview));
+      const ok=await commitLocal((draft,enqueue)=>LocalData.importRows(draft,enqueue,rows,()=>`import-${randomToken()}`));
+      if (!ok) {$('#importError').textContent=localSaveError;return;}
+      const first=rows.find(row=>row.selected);
+      $('#importDialog').close(); state.activeBag=first.bag; state.showArchived=!!first.archived; setView('browse');
+    });
+
     yesBtn.addEventListener("click", () => answer("yes"));
     noBtn.addEventListener("click", () => answer("no"));
     backBtn.addEventListener("click", () => {
@@ -679,6 +1372,8 @@
       state.question = "q1";
       state.history = [];
       state.result = null;
+      state.placement = "new";
+      bagSection.hidden = true;
       renderQuestion();
     });
     goBagBtn.addEventListener("click", () => goToBag(state.result || "next"));
@@ -687,11 +1382,18 @@
       state.result = null;
       state.question = "q1";
       state.history = [];
+      state.placement = "new";
+      bagSection.hidden = true;
       renderQuestion();
+    });
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setView(btn.dataset.view));
     });
     document.querySelectorAll(".tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         state.activeBag = tab.dataset.bag;
+        state.showArchived = false;
+        state.placement = "new";
         state.pendingBlocks = [];
         renderTabs();
         renderBagPanel();
@@ -704,9 +1406,50 @@
       if (event.key === "Escape" && !resultBackdrop.hidden) closeResult();
     });
 
+    $("#exportBtn").addEventListener("click", () => {
+      const payload = {
+        ...durableState(), version: 2,
+        exportedAt: nowIso(),
+        rawBackup: loadError ? localStorage.getItem(STORAGE_KEY) : undefined
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `my-future-${new Date().toISOString().slice(0, 10)}.json`;
+      anchor.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    $("#syncNowBtn").addEventListener("click", requestCloudRefresh);
+    window.addEventListener("pagehide", () => {
+      if (state.outbox.length && !loadError && navigator.sendBeacon) {
+        navigator.sendBeacon(`${SYNC_ENDPOINT}/api/queue`, new Blob([JSON.stringify(durableState())], { type: "application/json" }));
+      }
+    });
+    $("#retryBtn").addEventListener("click", async () => {
+      try { await syncRequest("/api/retry", {}); await pushOutboxToSync(); }
+      catch { localSync.online = false; updateSaveState(); }
+    });
+    window.addEventListener("online", requestCloudRefresh);
+    window.addEventListener("storage", event => {
+      if (event.key === STORAGE_KEY) {
+        loadSavedState(); updateSaveState(); renderTabs(); renderItems();
+      }
+    });
+    loadSavedState();
+    updateSaveState();
     renderQuestion();
     renderTabs();
     renderBagPanel();
+    setView("guide");
+    requestCloudRefresh();
+    if (state.outbox.length) scheduleSyncPush();
+    setInterval(() => {
+      if (!document.hidden) fetchSyncStatus();
+    }, 2000);
+    window.addEventListener("focus", requestCloudRefresh);
+    document.addEventListener('visibilitychange',()=>{if (!document.hidden) requestCloudRefresh();});
   </script>
 </body>
 </html>

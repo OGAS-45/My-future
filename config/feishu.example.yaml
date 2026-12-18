@@ -1,0 +1,20 @@
+# Copy this file to:
+# ~/Library/Application Support/MyFuture/feishu.yaml
+# Then replace every placeholder and run: chmod 600 \
+#   ~/Library/Application Support/MyFuture/feishu.yaml
+
+app_id: cli_xxx
+app_secret: REPLACE_ME
+
+# Use either app_token or wiki_token. app_token is preferred.
+# If a wiki URL token has been verified with list_tables, put that token in
+# app_token; wiki_token requires the wiki:node:read application scope.
+app_token: basxxxx
+# wiki_token: Vd1xxxx
+
+# Optional: set these after confirming the remote table names.
+# table_id_items: tblxxxx
+# table_id_blocks: tblxxxx
+
+# Optional: useful for a test-compatible API endpoint.
+# api_base: https://open.feishu.cn

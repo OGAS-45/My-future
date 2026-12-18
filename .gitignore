@@ -1,0 +1,20 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+
+# Local credentials and sync state
+config/feishu.yaml
+*.sqlite3
+sync.lock
+status.json
+sync.log
+sync.err.log
+*.log
+*.tmp
+
+# Private installation artifacts
+feishu.yaml
+*.sqlite3-*
+backups/
+.env
+.env.*
